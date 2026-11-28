@@ -227,7 +227,7 @@ const SEASON_M=new Date().getMonth()+1,SEASON=SEASONS.find(x=>x.m.includes(SEASO
   try{const lg=makeLogo().toDataURL();$('lLogo').src=lg;$('lBrandLogo').src=lg;}catch(e){}
   try{const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=makeLauncherIcon(64).toDataURL();document.head.appendChild(l);}catch(e){}
   try{$('lUser').textContent=localStorage.getItem('cavebuild-user')||'Player';}catch(e){}
-  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe3dgames.vercel.app/';return;} // 겜토피아 (GAMETOPIA)
+  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe-gametopia.vercel.app/';return;} // 겜토피아 (GAMETOPIA)
     if(GAME==='season'){if(SEASON.path)location.href=GAME_URL+SEASON.path+'/?play=1';return;} // 🗓 이달의 모드
     if(GAME==='season2'){if(SEASON2)location.href=GAME_URL+SEASON2.path+'/?play=1';return;}
     location.href=GAME_URL+(GAME?GAME+'/':'')+'?play=1';};
