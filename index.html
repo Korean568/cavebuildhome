@@ -98,8 +98,8 @@ const clamp=(v,a,b)=>v<a?a:v>b?b:v;
 function h2(i,j,s){let h=Math.imul(i,374761393)^Math.imul(j,668265263)^Math.imul(s,1442695041);h=Math.imul(h^(h>>>13),1274126177);h^=h>>>16;return (h>>>0)/4294967296;}
 
 const LOGO_G={
-  T:['#####','..#..','..#..','..#..','..#..','..#..','..#..'],R:['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],'3':['####.','....#','....#','.###.','....#','....#','####.'],' ':['.....','.....','.....','.....','.....','.....','.....'], // 겜토피아 로고(GAMETOPIA)용
-  G:['.###.','#...#','#....','#.###','#...#','#...#','.###.'],M:['#...#','##.##','#.#.#','#.#.#','#...#','#...#','#...#'],O:['.###.','#...#','#...#','#...#','#...#','#...#','.###.'],P:['####.','#...#','#...#','####.','#....','#....','#....'], // 겜토피아 로고(GAMETOPIA)용 G · M · O · P
+  T:['#####','..#..','..#..','..#..','..#..','..#..','..#..'],R:['####.','#...#','#...#','####.','#.#..','#..#.','#...#'],'3':['####.','....#','....#','.###.','....#','....#','####.'],' ':['.....','.....','.....','.....','.....','.....','.....'], // 게임토피아 로고(GAMETOPIA)용
+  G:['.###.','#...#','#....','#.###','#...#','#...#','.###.'],M:['#...#','##.##','#.#.#','#.#.#','#...#','#...#','#...#'],O:['.###.','#...#','#...#','#...#','#...#','#...#','.###.'],P:['####.','#...#','#...#','####.','#....','#....','#....'], // 게임토피아 로고(GAMETOPIA)용 G · M · O · P
   C:['.###.','#...#','#....','#....','#....','#...#','.###.'],
   A:['..#..','.#.#.','#...#','#...#','#####','#...#','#...#'],
   V:['#...#','#...#','#...#','#...#','#...#','.#.#.','..#..'],
@@ -227,7 +227,7 @@ const SEASON_M=new Date().getMonth()+1,SEASON=SEASONS.find(x=>x.m.includes(SEASO
   try{const lg=makeLogo().toDataURL();$('lLogo').src=lg;$('lBrandLogo').src=lg;}catch(e){}
   try{const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=makeLauncherIcon(64).toDataURL();document.head.appendChild(l);}catch(e){}
   try{$('lUser').textContent=localStorage.getItem('cavebuild-user')||'Player';}catch(e){}
-  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe-gametopia.vercel.app/';return;} // 겜토피아 (GAMETOPIA)
+  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe-gametopia.vercel.app/';return;} // 게임토피아 (GAMETOPIA)
     if(GAME==='season'){if(SEASON.path)location.href=GAME_URL+SEASON.path+'/?play=1';return;} // 🗓 이달의 모드
     if(GAME==='season2'){if(SEASON2)location.href=GAME_URL+SEASON2.path+'/?play=1';return;}
     location.href=GAME_URL+(GAME?GAME+'/':'')+'?play=1';};
