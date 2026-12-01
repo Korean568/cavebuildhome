@@ -327,15 +327,15 @@ hUser();if(hTok())hApi({action:'me',token:hTok()}).then(d=>hSave(d.user)).catch(
       await load();say(T2(`✅ 결제 완료! 내 트릭스: ${d.coins}`,`✅ Paid! TRIX: ${d.coins}`));});}
   function draw(){if(!MK)return;const me=st.me,n=hNick(),admin=!!(me&&me.admin);
     const tabs=[['shop',T2('🛍 둘러보기','🛍 Browse')],['sell',T2('📤 팔기','📤 Sell')],['send',T2('🎁 트릭스 보내기','🎁 Send TRIX')]].concat(admin?[['admin',T2('🛡 운영자','🛡 Admin')]]:[]);
-    let h=`<div class="mk-top"><h3>🛒 ${T2('모드 마켓','Mod Market')}</h3><div class="mk-coin">${n?`🪙 <b>${me?me.coins.toLocaleString():'…'}</b> ${T2('트릭스','TRIX')}`:`<a href="#" id="mkLogin">🔑 ${T2('로그인하면 사고팔 수 있어요','Log in to buy and sell')}</a>`}</div></div>
+    let h=`<div class="mk-top"><h3>🛒 ${T2('모드 마켓','Mod Market')}</h3><div class="mk-coin">${n?`Ŧ <b>${me?me.coins.toLocaleString():'…'}</b> ${T2('트릭스','TRIX')}`:`<a href="#" id="mkLogin">🔑 ${T2('로그인하면 사고팔 수 있어요','Log in to buy and sell')}</a>`}</div></div>
       <div class="mk-tabs">${tabs.map(([k,t])=>`<button class="${st.tab===k?'on':''}" data-t="${k}">${t}</button>`).join('')}</div>
       <div class="mk-msg" style="color:${st.ok?'#8ae86a':'#ff8a8a'}">${hEsc(st.msg)}${st.busy?' ⏳':''}</div>`;
     if(st.tab==='shop'){const own=new Set(me?me.owned:[]);
       h+=`<div class="mk-list">${st.mods.map((m,i)=>{const have=m.builtin||m.price===0||own.has(m.id)||m.mine,ins=isInst(m.name);
-        return `<div class="mk-card"><div class="mk-h"><b>${hEsc(m.name)}</b><span class="mk-p">${m.price?`🪙 ${m.price.toLocaleString()} <small>(${won(m.price)})</small>`:T2('무료','Free')}</span></div>
+        return `<div class="mk-card"><div class="mk-h"><b>${hEsc(m.name)}</b><span class="mk-p">${m.price?`Ŧ ${m.price.toLocaleString()} <small>(${won(m.price)})</small>`:T2('무료','Free')}</span></div>
           <div class="mk-d">${hEsc(m.descr||'')}</div><div class="mk-s">👤 ${hEsc(m.seller)}${m.builtin?'':` · ⬇ ${m.buys}`}</div><div class="mk-b">
           ${have?(ins?`<button data-a="inst" data-i="${i}">↻ ${T2('다시 설치','Reinstall')}</button><button class="g" data-a="uninst" data-i="${i}">🗑 ${T2('지우기','Remove')}</button>`:`<button data-a="inst" data-i="${i}">⬇ ${T2('설치','Install')}</button>`)
-            :`<button data-a="buy" data-i="${i}">🪙 ${T2('코인으로 사기','Buy with coins')}</button>${m.price*st.kpc>=1000?st.prov.map(p=>`<button class="g" data-a="paymod" data-p="${p}" data-i="${i}">${PN[p]} ${p==='toss'||p==='lemon'?won(m.price):usd(m.price)}</button>`).join(''):''}`}
+            :`<button data-a="buy" data-i="${i}">Ŧ ${T2('코인으로 사기','Buy with coins')}</button>${m.price*st.kpc>=1000?st.prov.map(p=>`<button class="g" data-a="paymod" data-p="${p}" data-i="${i}">${PN[p]} ${p==='toss'||p==='lemon'?won(m.price):usd(m.price)}</button>`).join(''):''}`}
           ${m.mine?`<button class="g" data-a="edit" data-i="${i}">✏ ${T2('고치기','Edit')}</button><button class="g" data-a="del" data-i="${i}">⛔ ${T2('내리기','Unlist')}</button>`:''}</div></div>`;}).join('')}</div>`;}
     else if(st.tab==='sell'){const e=st.edit||{};
       h+=n?`<div class="mk-form"><label>${T2('모드 이름','Mod name')}<input id="mkN" maxlength="30" value="${hEsc(e.name||'')}"></label>
@@ -346,14 +346,14 @@ hUser();if(hTok())hApi({action:'me',token:hTok()}).then(d=>hSave(d.user)).catch(
         <button id="mkGo">${e.id?T2('💾 고친 내용 올리기','💾 Save changes'):T2('📤 마켓에 올리기','📤 Publish')}</button>${e.id?`<button class="g" id="mkCancel">${T2('취소','Cancel')}</button>`:''}
         <div class="tip">${T2('팔린 가격만큼 내 트릭스가 늘어요. 모드는 게임의 CB API로 만들어요 (게임 타이틀 → 🧩 모드 → 예시 받기).','You earn the sale price in TRIX. Mods use the game\'s CB API (title → 🧩 Mods → example).')}</div></div>`:`<div class="tip">🔑 ${T2('로그인해야 팔 수 있어요','Log in to sell')}</div>`;}
     else if(st.tab==='coin'){const mins=st.mins||{},c=st.pack==='c'?Math.floor(+st.custom||0):st.pack,isW=p=>p==='toss'||p==='lemon';
-      h+=n?`<div class="mk-form"><div>🪙 <b>${me?me.coins.toLocaleString():0}</b> ${T2('트릭스','TRIX')} · 1 ${T2('코인','coin')} = ${st.kpc}${T2('원','₩')}</div>
-        <h4>${T2('🪙 트릭스 사기','🪙 Buy TRIX')}</h4><div class="mk-packs">${[5,10,50,100].map(k=>`<button class="${st.pack===k?'on':''}" data-pk="${k}">🪙 ${k}<small>${won(k)}</small></button>`).join('')}<button class="${st.pack==='c'?'on':''}" data-pk="c">✏ ${T2('직접 입력','Custom')}<small>5~100000</small></button></div>
+      h+=n?`<div class="mk-form"><div>Ŧ <b>${me?me.coins.toLocaleString():0}</b> ${T2('트릭스','TRIX')} · 1 ${T2('코인','coin')} = ${st.kpc}${T2('원','₩')}</div>
+        <h4>${T2('Ŧ 트릭스 사기','Ŧ Buy TRIX')}</h4><div class="mk-packs">${[5,10,50,100].map(k=>`<button class="${st.pack===k?'on':''}" data-pk="${k}">Ŧ ${k}<small>${won(k)}</small></button>`).join('')}<button class="${st.pack==='c'?'on':''}" data-pk="c">✏ ${T2('직접 입력','Custom')}<small>5~100000</small></button></div>
         ${st.pack==='c'?`<label>${T2('살 코인 수 (5~100000)','Coins (5–100000)')}<input id="mkC" type="number" min="5" max="100000" value="${st.custom||200}"></label>`:''}
         <div class="mk-b" id="mkPB">${st.prov.length?'':`<div class="tip">⏳ ${T2('결제 준비 중이에요. 운영자가 결제를 열면 여기서 돈을 내고 트릭스를 살 수 있어요.','Payments are being set up. Once the operator enables them you can buy TRIX here.')}</div>`}${st.prov.map(p=>{const mn=mins[p]||0,ok=c>=5&&c<=100000&&c*st.kpc>=mn;return `<button data-a="paycoin" data-p="${p}"${ok?'':' disabled'}>${PN[p]} · ${isW(p)?won(c):usd(c)}${ok?'':`<small> (${mn.toLocaleString()}${T2('원부터','₩ min')})</small>`}</button>`;}).join('')}</div>
         <div class="tip">${T2('트릭스는 돈을 내고 사요 (1코인 = 10원). 결제가 확인된 뒤에만 코인이 들어와요. 결제 수단마다 받을 수 있는 가장 작은 금액이 달라서, 작은 묶음은 일부 결제 수단만 돼요.','TRIX is bought with real money (1 coin = ₩10) and are added only after the payment is confirmed. Each payment method has a minimum amount, so small packs work only with some methods.')}</div>
         <h4>${T2('최근 기록','Recent history')}</h4><div class="mk-log">${st.log?st.log.map(x=>`<div>${x.delta>0?'+':''}${x.delta.toLocaleString()} · ${hEsc(x.reason)} <small>${new Date(x.at).toLocaleString()}</small></div>`).join('')||T2('아직 없어요','Nothing yet'):'…'}</div></div>`:`<div class="tip">🔑 ${T2('로그인해 주세요','Please log in')}</div>`;}
     else if(st.tab==='send'){const X=st.tx; // 🎁 트릭스 보내기 (서버 tx_me · tx_send — 글벗 창고 lib/cavebuild-trix.ts) · 하루 2000 · 20번 (보호자 있는 계정 300)
-      h+=n?`<div class="mk-form"><div>🪙 <b>${X?X.coins.toLocaleString():me?me.coins.toLocaleString():'…'}</b> ${T2('트릭스','TRIX')}${X?` · ${T2('오늘 더 보낼 수 있어요','Left today')}: <b>${X.left.toLocaleString()}</b>`:''}</div>
+      h+=n?`<div class="mk-form"><div>Ŧ <b>${X?X.coins.toLocaleString():me?me.coins.toLocaleString():'…'}</b> ${T2('트릭스','TRIX')}${X?` · ${T2('오늘 더 보낼 수 있어요','Left today')}: <b>${X.left.toLocaleString()}</b>`:''}</div>
         <label>${T2('받을 사람 닉네임','Recipient nickname')}<input id="mkSN" maxlength="20" value="${hEsc(st.sn)}"></label>
         <label>${T2(`보낼 트릭스 (1~${X?X.one:1000})`,`TRIX to send (1–${X?X.one:1000})`)}<input id="mkSA" type="number" min="1" max="${X?X.one:1000}" value="${st.sa}"></label>
         <label>${T2('메모 (안 써도 돼요)','Memo (optional)')}<input id="mkSM" maxlength="40" value="${hEsc(st.sm)}"></label>
@@ -363,7 +363,7 @@ hUser();if(hTok())hApi({action:'me',token:hTok()}).then(d=>hSave(d.user)).catch(
     else if(st.tab==='admin'&&admin){
       h+=`<div class="mk-form"><div class="tip">${T2('운영자 코인 지급 · 운영자 확인 코드가 맞아야 해요 (5번 틀리면 10분 잠김 · 모든 지급은 기록에 남아요)','Operator coin grant · requires the operator code (locked 10 min after 5 wrong tries · every grant is logged)')}</div>
         <label>${T2('받을 닉네임 (비우면 나)','Recipient nickname (blank = me)')}<input id="mkAT" maxlength="20"></label><label>${T2('코인','Coins')}<input id="mkAC" type="number" min="1" max="1000000" value="1000"></label>
-        <label>${T2('운영자 확인 코드','Operator code')}<input id="mkAK" type="text" inputmode="numeric" maxlength="40" autocomplete="one-time-code" name="cb-admin-code" style="-webkit-text-security:disc" spellcheck="false"></label><button id="mkAGo">🪙 ${T2('지급하기','Grant')}</button></div>`;}
+        <label>${T2('운영자 확인 코드','Operator code')}<input id="mkAK" type="text" inputmode="numeric" maxlength="40" autocomplete="one-time-code" name="cb-admin-code" style="-webkit-text-security:disc" spellcheck="false"></label><button id="mkAGo">Ŧ ${T2('지급하기','Grant')}</button></div>`;}
     MK.innerHTML=h;
     MK.querySelectorAll('[data-t]').forEach(b=>b.onclick=()=>{st.tab=b.dataset.t;st.msg='';if(st.tab==='coin'&&hTok())hApi({action:'coin_me',token:hTok()}).then(d=>{st.log=d.log;if(st.me)st.me.coins=d.coins;draw();}).catch(()=>{});if(st.tab==='send')txLoad();draw();});
     const sg=MK.querySelector('#mkSGo');if(sg){const keep=()=>{st.sn=$('mkSN').value.trim();st.sa=Math.floor(+$('mkSA').value||0);st.sm=$('mkSM').value.trim();};for(const id of ['mkSN','mkSA','mkSM'])$(id).oninput=keep;
