@@ -270,11 +270,11 @@ function hRender(){const b=hm.firstChild,n=hNick();
     if(hLink){$('hLNo').onclick=()=>{hLink=null;hRender();};$('hLGo').onclick=()=>hRun(async()=>{const d=await hApi({action:'link',token:hTok(),kind:hLink==='tribe'?'tribe':'geulbeot',handle:$('hLN').value,password:$('hLP').value});hSave(d.user);hLink=null;},T2('✅ 연동했어요','✅ Linked'));}
     return;}
   const L={in:T2('로그인','Log in')};hMode='in';
-  b.innerHTML=`<h3>👤 ${T2('케이브빌드 계정','CAVEBUILD account')}</h3><div class="tabs"><button id="hSso" style="margin:0">🔑 ${T2('TRIBE 로그인 화면으로','TRIBE login page')}</button><a class="g" href="https://geulbeot-rho.vercel.app/signup" target="_blank" rel="noopener" style="margin:0;padding:6px 12px;text-decoration:none;color:inherit;border:1px solid #555;border-radius:4px">✨ ${T2('회원가입 (글벗)','Sign up (GeulBeot)')}</a></div>
+  b.innerHTML=`<h3>👤 ${T2('케이브빌드 계정','CAVEBUILD account')}</h3><div class="tabs"><button id="hSso" style="margin:0">🔑 ${T2('TRIBE 로그인 화면으로','TRIBE login page')}</button><a class="g" href="https://tribe-signup.vercel.app/" target="_blank" rel="noopener" style="margin:0;padding:6px 12px;text-decoration:none;color:inherit;border:1px solid #555;border-radius:4px">✨ ${T2('회원가입 (TRIBE)','Sign up (TRIBE)')}</a></div>
     <label><span>${T2('TRIBE(글벗) 아이디','TRIBE (GeulBeot) ID')}</span><input id="hN" maxlength="40"></label><label><span>${T2('비밀번호','Password')}</span><input type="password" id="hP" maxlength="72"></label>
     ${hMode==='up'?`<label><span>${T2('비밀번호 확인','Confirm')}</span><input type="password" id="hP2" maxlength="72"></label>`:''}
     <button id="hGo">${hBusy?'⏳':L[hMode]}</button><button class="g" id="hX">${T2('닫기','Close')}</button><div class="msg" style="color:${hOk?'#8ae86a':'#ff8a8a'}">${hEsc(hMsg)}</div>
-    <div class="tip">${T2('이제 TRIBE(글벗) 계정 하나로 로그인해요. 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요. 계정이 없으면 글벗에서 가입해요. 게임의 탈의실과 같은 계정이에요.','Log in with one TRIBE (GeulBeot) account. Your old CAVEBUILD nickname and password still work. No account? Sign up on GeulBeot. Same account as the in-game wardrobe.')}</div>`;
+    <div class="tip">${T2('이제 TRIBE(글벗) 계정 하나로 로그인해요. 예전 케이브빌드 닉네임 · 비밀번호도 그대로 돼요. 계정이 없으면 TRIBE에서 가입해요. 게임의 탈의실과 같은 계정이에요.','Log in with one TRIBE (GeulBeot) account. Your old CAVEBUILD nickname and password still work. No account? Sign up on TRIBE. Same account as the in-game wardrobe.')}</div>`;
   b.querySelectorAll('[data-m]').forEach(x=>x.onclick=()=>{hMode=x.dataset.m;hMsg='';hRender();});$('hX').onclick=()=>hm.classList.remove('show');
   const go=()=>{const n=$('hN').value.trim(),pw=$('hP').value;if(hMode==='up'&&pw!==$('hP2').value){hOk=false;hMsg=T2('❌ 비밀번호 확인이 달라요','❌ Passwords do not match');hRender();return;}
     const body=hMode==='up'?{action:'signup',nick:n,password:pw}:hMode==='in'?{action:'login',nick:n,password:pw}:{action:hMode==='tribe'?'tribe_login':'geulbeot_login',handle:n,password:pw};
@@ -282,7 +282,7 @@ function hRender(){const b=hm.firstChild,n=hNick();
   $('hSso').onclick=ssoGo;$('hGo').onclick=go;for(const id of ['hN','hP','hP2'])if($(id))$(id).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}};}
 async function hRun(f,ok){if(hBusy)return;hBusy=true;hMsg='';hRender();try{await f();hOk=true;hMsg=ok;}catch(e){hOk=false;hMsg='❌ '+e.message.replace(/^❌ /,'');}hBusy=false;hRender();}
 $('lUser').parentElement.onclick=()=>{hMsg='';hLink=null;hRender();hm.classList.add('show');};
-function ssoGo(){location.href='https://geulbeot-rho.vercel.app/api/tribe/sso?back='+encodeURIComponent(location.href.split('#')[0]);}
+function ssoGo(){location.href='https://tribe-login.vercel.app/?back='+encodeURIComponent(location.href.split('#')[0]);}
 {const m=/[#&]tribe_sso=([^&]+)/.exec(location.hash);if(m){try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){}
   hApi({action:'sso',code:decodeURIComponent(m[1])}).then(d=>{hSave(d.user,d.token);hOk=true;hMsg=T2('✅ 로그인했어요','✅ Logged in');hRender();hm.classList.add('show');}).catch(e=>{hOk=false;hMsg='❌ '+e.message;hRender();hm.classList.add('show');});}}
 hUser();if(hTok())hApi({action:'me',token:hTok()}).then(d=>hSave(d.user)).catch(e=>{if(/로그인이 끝났/.test(e.message))hOut();});
