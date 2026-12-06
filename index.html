@@ -227,7 +227,7 @@ const SEASON_M=new Date().getMonth()+1,SEASON=SEASONS.find(x=>x.m.includes(SEASO
   try{const lg=makeLogo().toDataURL();$('lLogo').src=lg;$('lBrandLogo').src=lg;}catch(e){}
   try{const l=document.createElement('link');l.rel='icon';l.type='image/png';l.href=makeLauncherIcon(64).toDataURL();document.head.appendChild(l);}catch(e){}
   try{$('lUser').textContent=localStorage.getItem('cavebuild-user')||'Player';}catch(e){}
-  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe-gametopia.vercel.app/';return;} // 게임토피아 (GAMETOPIA)
+  $('lPlay').onclick=()=>{if(GAME==='tribe3d'){location.href='https://tribe-gametopia.pages.dev/';return;} // 게임토피아 (GAMETOPIA)
     if(GAME==='season'){if(SEASON.path)location.href=GAME_URL+SEASON.path+'/?play=1';return;} // 🗓 이달의 모드
     if(GAME==='season2'){if(SEASON2)location.href=GAME_URL+SEASON2.path+'/?play=1';return;}
     location.href=GAME_URL+(GAME?GAME+'/':'')+'?play=1';};
@@ -243,7 +243,7 @@ function prepOld(){return new Promise(res=>{try{const r=indexedDB.open('cavebuil
         t.oncomplete=()=>{try{localStorage.setItem('cubewild_save_v1',JSON.stringify(toPortable(sv)));}catch(e){try{localStorage.removeItem('cubewild_save_v1');}catch(_){}}res();};t.onerror=()=>res();};};};}catch(e){res();}});}
 loadLang();
 // ---------- 👤 로그인 (게임과 같은 서버 계정 · 같은 브라우저 열쇠) ----------
-const CB_API='https://geulbeot-rho.vercel.app/api/cavebuild',TKEY='cavebuild-token',ACCK='cavebuild-acc',NKEY='cavebuild-user',T2=(ko,en)=>LANG==='ko'?ko:en;
+const CB_API='https://tribeblog.zombie-killer-match.workers.dev/api/cavebuild',TKEY='cavebuild-token',ACCK='cavebuild-acc',NKEY='cavebuild-user',T2=(ko,en)=>LANG==='ko'?ko:en;
 let hAcc=null,hMode='in',hMsg='',hOk=false,hBusy=false,hLink=null;try{hAcc=JSON.parse(localStorage.getItem(ACCK)||'null');}catch(e){}
 const hTok=()=>{try{return localStorage.getItem(TKEY)||'';}catch(e){return '';}},hNick=()=>hAcc&&hTok()?hAcc.nick:'',hEsc=s=>String(s).replace(/[<>&"]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;','"':'&quot;'}[c]));
 async function hApi(b){let r,d={};try{r=await fetch(CB_API,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(b)});}catch(e){throw new Error(T2('서버에 연결하지 못했어요','Could not reach the server'));}try{d=await r.json();}catch(e){}if(!r.ok||d.error)throw new Error(d.error||('error '+r.status));return d;}
@@ -270,7 +270,7 @@ function hRender(){const b=hm.firstChild,n=hNick();
     if(hLink){$('hLNo').onclick=()=>{hLink=null;hRender();};$('hLGo').onclick=()=>hRun(async()=>{const d=await hApi({action:'link',token:hTok(),kind:hLink==='tribe'?'tribe':'geulbeot',handle:$('hLN').value,password:$('hLP').value});hSave(d.user);hLink=null;},T2('✅ 연동했어요','✅ Linked'));}
     return;}
   const L={in:T2('로그인','Log in')};hMode='in';
-  b.innerHTML=`<h3>👤 ${T2('케이브빌드 계정','CAVEBUILD account')}</h3><div class="tabs"><button id="hSso" style="margin:0">🔑 ${T2('TRIBE 로그인 화면으로','TRIBE login page')}</button><a class="g" href="https://tribe-signup.vercel.app/" target="_blank" rel="noopener" style="margin:0;padding:6px 12px;text-decoration:none;color:inherit;border:1px solid #555;border-radius:4px">✨ ${T2('회원가입 (TRIBE)','Sign up (TRIBE)')}</a></div>
+  b.innerHTML=`<h3>👤 ${T2('케이브빌드 계정','CAVEBUILD account')}</h3><div class="tabs"><button id="hSso" style="margin:0">🔑 ${T2('TRIBE 로그인 화면으로','TRIBE login page')}</button><a class="g" href="https://tribeblog.zombie-killer-match.workers.dev/signup" target="_blank" rel="noopener" style="margin:0;padding:6px 12px;text-decoration:none;color:inherit;border:1px solid #555;border-radius:4px">✨ ${T2('회원가입 (TRIBE)','Sign up (TRIBE)')}</a></div>
     <label><span>${T2('TRIBE(글벗) 아이디','TRIBE (GeulBeot) ID')}</span><input id="hN" maxlength="40"></label><label><span>${T2('비밀번호','Password')}</span><input type="password" id="hP" maxlength="72"></label>
     ${hMode==='up'?`<label><span>${T2('비밀번호 확인','Confirm')}</span><input type="password" id="hP2" maxlength="72"></label>`:''}
     <button id="hGo">${hBusy?'⏳':L[hMode]}</button><button class="g" id="hX">${T2('닫기','Close')}</button><div class="msg" style="color:${hOk?'#8ae86a':'#ff8a8a'}">${hEsc(hMsg)}</div>
@@ -282,7 +282,7 @@ function hRender(){const b=hm.firstChild,n=hNick();
   $('hSso').onclick=ssoGo;$('hGo').onclick=go;for(const id of ['hN','hP','hP2'])if($(id))$(id).onkeydown=e=>{if(e.key==='Enter'&&!e.isComposing){e.preventDefault();go();}};}
 async function hRun(f,ok){if(hBusy)return;hBusy=true;hMsg='';hRender();try{await f();hOk=true;hMsg=ok;}catch(e){hOk=false;hMsg='❌ '+e.message.replace(/^❌ /,'');}hBusy=false;hRender();}
 $('lUser').parentElement.onclick=()=>{hMsg='';hLink=null;hRender();hm.classList.add('show');};
-function ssoGo(){location.href='https://tribe-login.vercel.app/?back='+encodeURIComponent(location.href.split('#')[0]);}
+function ssoGo(){location.href='https://tribeblog.zombie-killer-match.workers.dev/api/tribe/sso?back='+encodeURIComponent(location.href.split('#')[0]);}
 {const m=/[#&]tribe_sso=([^&]+)/.exec(location.hash);if(m){try{history.replaceState(null,'',location.href.split('#')[0]);}catch(e){}
   hApi({action:'sso',code:decodeURIComponent(m[1])}).then(d=>{hSave(d.user,d.token);hOk=true;hMsg=T2('✅ 로그인했어요','✅ Logged in');hRender();hm.classList.add('show');}).catch(e=>{hOk=false;hMsg='❌ '+e.message;hRender();hm.classList.add('show');});}}
 hUser();if(hTok())hApi({action:'me',token:hTok()}).then(d=>hSave(d.user)).catch(e=>{if(/로그인이 끝났/.test(e.message))hOut();});
